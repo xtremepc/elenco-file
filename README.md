@@ -4,6 +4,8 @@
 
 <h1 align="center">Elenco File</h1>
 
+<p align="center"><b>Italiano</b> | <a href="README.en.md">English</a></p>
+
 <p align="center"><b>Crea in un clic l'elenco di tutte le cartelle e i file di un percorso e lo salva in TXT ed Excel.</b><br>
 Gratuito, senza installazione, per Windows e Mac.</p>
 
