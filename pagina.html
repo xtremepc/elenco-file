@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elenco File</title>
+<style>
+  :root { --bg:#f4f5f7; --card:#fff; --text:#1d2330; --muted:#667085; --line:#e3e6eb; --accent:#1f6feb; --accent-d:#1858c0; --ok:#1a7f4b; --err:#b42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:760px; margin:32px auto; padding:0 20px; }
+  h1 { font-size:1.45rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin-bottom:16px; }
+  .card h2 { font-size:.82rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 12px; }
+  label.campo { display:block; font-weight:600; margin:0 0 6px; }
+  .riga { display:flex; gap:8px; }
+  .riga + label.campo { margin-top:16px; }
+  input[type=text] { flex:1; min-width:0; padding:9px 11px; border:1px solid #cfd4dc; border-radius:8px; font:inherit; background:#fff; }
+  input[type=text]:focus { outline:2px solid var(--accent); outline-offset:-1px; border-color:transparent; }
+  button { font:inherit; border-radius:8px; padding:9px 16px; cursor:pointer; border:1px solid #cfd4dc; background:#fff; color:var(--text); white-space:nowrap; }
+  button:hover { background:#f0f2f5; }
+  button.primario { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; padding:11px 22px; }
+  button.primario:hover { background:var(--accent-d); }
+  button:disabled { opacity:.55; cursor:default; }
+  .scelte { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px 20px; }
+  .scelte label { display:flex; gap:9px; align-items:flex-start; cursor:pointer; }
+  .scelte input { margin-top:4px; width:16px; height:16px; accent-color:var(--accent); }
+  .scelte small { display:block; color:var(--muted); font-size:.82rem; }
+  .azioni { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .esito { margin-top:16px; padding:14px 16px; border-radius:10px; display:none; }
+  .esito.mostra { display:block; }
+  .esito.ok { background:#ecf8f1; border:1px solid #b7e4c9; }
+  .esito.err { background:#fdf0ef; border:1px solid #f4c7c3; color:var(--err); }
+  .esito.lavoro { background:#eef4ff; border:1px solid #c9dafc; }
+  .esito ul { margin:8px 0 0; padding:0; list-style:none; }
+  .esito li { display:flex; align-items:center; gap:10px; margin-top:6px; word-break:break-all; }
+  .esito li button { padding:4px 10px; font-size:.85rem; }
+  .avviso { color:#8a5a00; margin-top:8px; }
+  .barra { height:4px; background:#d6e3fb; border-radius:2px; overflow:hidden; margin-top:10px; }
+  .barra i { display:block; height:100%; width:30%; background:var(--accent); border-radius:2px; animation:scorri 1.2s ease-in-out infinite; }
+  @keyframes scorri { 0% { margin-left:-30%; } 100% { margin-left:100%; } }
+  @media (prefers-reduced-motion: reduce) { .barra i { animation:none; width:100%; } }
+  footer { display:flex; justify-content:space-between; color:var(--muted); font-size:.85rem; margin-top:6px; }
+  footer button { padding:5px 12px; font-size:.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Elenco File</h1>
+  <p class="sub">Crea l'elenco delle cartelle e dei file di un percorso e lo salva in TXT ed Excel.</p>
+
+  <section class="card">
+    <h2>Percorsi</h2>
+    <label class="campo" for="cartella">Cartella da elencare</label>
+    <div class="riga">
+      <input type="text" id="cartella" placeholder="Scegli una cartella o incolla il percorso" spellcheck="false">
+      <button type="button" data-scegli="cartella">Sfoglia…</button>
+    </div>
+    <label class="campo" for="destinazione">Salva l'elenco in</label>
+    <div class="riga">
+      <input type="text" id="destinazione" spellcheck="false">
+      <button type="button" data-scegli="destinazione">Sfoglia…</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Informazioni da esportare</h2>
+    <div class="scelte">
+      <label><input type="checkbox" id="creato" checked><span>Data di creazione</span></label>
+      <label><input type="checkbox" id="modificato" checked><span>Ultima modifica</span></label>
+      <label><input type="checkbox" id="dimensione" checked><span>Dimensioni<small>per le cartelle, tutto il contenuto</small></span></label>
+      <label><input type="checkbox" id="estensione" checked><span>Estensione</span></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Cosa elencare</h2>
+    <div class="scelte">
+      <label><input type="checkbox" id="sottocartelle" checked><span>Anche le sottocartelle<small>altrimenti solo il primo livello</small></span></label>
+      <label><input type="checkbox" id="cartelle" checked><span>Mostra le cartelle nell'elenco<small>altrimenti solo i file</small></span></label>
+      <label><input type="checkbox" id="nascosti"><span>File nascosti e di sistema</span></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Formato</h2>
+    <div class="scelte">
+      <label><input type="checkbox" id="txt" checked><span>TXT<small>si apre con qualsiasi editor</small></span></label>
+      <label><input type="checkbox" id="excel" checked><span>Excel (.xlsx)<small>con filtri e date ordinabili</small></span></label>
+    </div>
+  </section>
+
+  <div class="azioni">
+    <button type="button" class="primario" id="avvia">Crea l'elenco</button>
+    <button type="button" id="annulla" hidden>Annulla</button>
+  </div>
+  <div class="esito" id="esito" role="status" aria-live="polite"></div>
+
+  <footer><span><span id="versione"></span> · © 2026 Xtreme Pc s.a.s. · Uso gratuito, modifiche non consentite (vedi LICENZA.txt)</span><button type="button" id="esci">Chiudi il programma</button></footer>
+</main>
+<script>
+(function () {
+  var token = new URLSearchParams(location.search).get('t') || '';
+  var $ = function (id) { return document.getElementById(id); };
+  var esito = $('esito');
+  var CAMPI = ['sottocartelle', 'cartelle', 'nascosti', 'creato', 'modificato', 'dimensione', 'estensione', 'txt', 'excel'];
+
+  function api(nome, dati) {
+    return fetch('/api/' + nome, { method: 'POST', headers: { 'X-Token': token, 'Content-Type': 'application/json' }, body: JSON.stringify(dati || {}) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function testo(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function mostra(classe, html) { esito.className = 'esito mostra ' + classe; esito.innerHTML = html; }
+
+  // le scelte restano per la prossima volta
+  try {
+    var salvate = JSON.parse(localStorage.getItem('elencofile') || '{}');
+    CAMPI.forEach(function (k) { if (k in salvate) $(k).checked = salvate[k]; });
+    if (salvate.cartella) $('cartella').value = salvate.cartella;
+    if (salvate.destinazione) $('destinazione').value = salvate.destinazione;
+  } catch (e) {}
+  function salva() {
+    var s = { cartella: $('cartella').value, destinazione: $('destinazione').value };
+    CAMPI.forEach(function (k) { s[k] = $(k).checked; });
+    try { localStorage.setItem('elencofile', JSON.stringify(s)); } catch (e) {}
+    return s;
+  }
+
+  api('inizio').then(function (d) {
+    if (!$('destinazione').value) $('destinazione').value = d.destinazione;
+    $('versione').textContent = 'Versione ' + d.versione;
+  }).catch(function () { mostra('err', 'Il programma non risponde: chiudi questa pagina e riaprilo.'); });
+
+  document.querySelectorAll('[data-scegli]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var campo = $(b.getAttribute('data-scegli'));
+      b.disabled = true;
+      api('scegli', { Titolo: campo.id === 'cartella' ? 'Scegli la cartella da elencare' : "Scegli dove salvare l'elenco", Partenza: campo.value })
+        .then(function (d) {
+          if (d.errore) mostra('err', testo(d.errore));
+          else if (d.percorso) { campo.value = d.percorso; salva(); }
+        })
+        .finally(function () { b.disabled = false; });
+    });
+  });
+
+  var timer = null;
+  function controlla() {
+    api('stato').then(function (s) {
+      if (s.in_corso) {
+        mostra('lavoro', testo(s.fase) + ' <b>' + s.trovati.toLocaleString('it-IT') + '</b> elementi trovati<div class="barra"><i></i></div>');
+        timer = setTimeout(controlla, 400);
+        return;
+      }
+      $('avvia').disabled = false;
+      $('annulla').hidden = true;
+      if (s.errore) {
+        mostra('err', testo(s.errore));
+        return;
+      }
+      var html = '<b>Fatto.</b> ' + testo(s.riepilogo || '') + '<ul>';
+      (s.file || []).forEach(function (f, i) {
+        html += '<li><button type="button" data-mostra="' + i + '">Mostra</button><span>' + testo(f) + '</span></li>';
+      });
+      html += '</ul>';
+      if (s.avviso) html += '<div class="avviso">' + testo(s.avviso) + '</div>';
+      mostra('ok', html);
+      esito.querySelectorAll('[data-mostra]').forEach(function (b) {
+        b.addEventListener('click', function () { api('mostra', { File: s.file[+b.getAttribute('data-mostra')] }); });
+      });
+    }).catch(function () { timer = setTimeout(controlla, 1500); });
+  }
+
+  $('avvia').addEventListener('click', function () {
+    var s = salva();
+    $('avvia').disabled = true;
+    api('avvia', s).then(function (d) {
+      if (d.errore) {
+        mostra('err', testo(d.errore));
+        $('avvia').disabled = false;
+        return;
+      }
+      $('annulla').hidden = false;
+      controlla();
+    }).catch(function () { mostra('err', 'Il programma non risponde: chiudi questa pagina e riaprilo.'); $('avvia').disabled = false; });
+  });
+  $('annulla').addEventListener('click', function () { api('annulla'); });
+  CAMPI.forEach(function (k) { $(k).addEventListener('change', salva); });
+  ['cartella', 'destinazione'].forEach(function (k) { $(k).addEventListener('change', salva); });
+
+  $('esci').addEventListener('click', function () {
+    api('esci').finally(function () {
+      document.body.innerHTML = '<main><h1>Elenco File</h1><p class="sub">Programma chiuso. Puoi chiudere questa scheda.</p></main>';
+    });
+  });
+
+  // finché la pagina è aperta il programma resta acceso
+  setInterval(function () { api('ping').catch(function () {}); }, 20000);
+})();
+</script>
+</body>
+</html>

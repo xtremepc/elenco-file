@@ -1,0 +1,38 @@
+ELENCO FILE
+===========
+© 2026 Xtreme Pc s.a.s. Uso gratuito; non è consentito modificare il programma. Condizioni in LICENZA.txt.
+
+Crea l'elenco delle cartelle e dei file di un percorso e lo salva in TXT e/o Excel.
+Puoi scegliere se esportare data di creazione, ultima modifica, dimensioni ed estensione.
+Non si installa: è un unico programma, si può tenere anche su una chiavetta USB.
+
+COME SI USA
+1. Apri il programma: si apre una pagina nel browser (il programma lavora solo sul tuo computer,
+   niente viene mandato su internet).
+2. «Sfoglia…» per scegliere la cartella da elencare e quella dove salvare (di solito la Scrivania).
+3. Spunta le informazioni e i formati che vuoi e premi «Crea l'elenco».
+4. «Mostra» apre la cartella con il file creato.
+I file si chiamano Elenco_<cartella>_<data e ora>.txt / .xlsx.
+Le scelte restano memorizzate per la volta dopo.
+Il programma si chiude con «Chiudi il programma» o da solo qualche minuto dopo che hai chiuso la pagina.
+
+WINDOWS
+Fai doppio clic su ElencoFile.exe.
+La prima volta Windows può mostrare «Windows ha protetto il PC» (il programma non è firmato da
+un editore riconosciuto): clicca «Ulteriori informazioni» e poi «Esegui comunque».
+
+MAC
+Fai doppio clic su «Elenco File».
+Se il Mac dice che non può aprirlo perché lo sviluppatore non è verificato: clic destro (o Ctrl+clic)
+sull'app, «Apri», e conferma «Apri». Su macOS recenti: Impostazioni di Sistema > Privacy e sicurezza >
+«Apri comunque». Serve solo la prima volta.
+La prima volta che elenchi Scrivania, Documenti o Download il Mac può chiedere il permesso di accesso:
+rispondi «Consenti».
+
+NOTE
+- Dimensioni in KB/MB/GB su base 1024 (come Esplora risorse). Per le cartelle è la somma di tutto il
+  contenuto; se non elenchi le sottocartelle la dimensione delle cartelle resta vuota.
+- La data di creazione c'è su Windows e Mac; dove il sistema non la conosce compare «n/d».
+- Nell'Excel la colonna «Byte» ha la dimensione esatta, utile per ordinare e sommare; c'è anche un
+  foglio «Riepilogo». Excel arriva al massimo a 1.048.575 righe: oltre, l'elenco completo è nel TXT.
+- File e cartelle senza permesso di lettura vengono saltati e contati nel riepilogo.

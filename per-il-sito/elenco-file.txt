@@ -1,0 +1,49 @@
+NOME
+Elenco File
+
+VERSIONE
+1.0 (dicembre 2026)
+
+DESCRIZIONE BREVE
+Crea in un clic l'elenco di tutte le cartelle e i file di un percorso e lo salva in TXT ed Excel.
+
+DESCRIZIONE
+Elenco File legge una cartella del tuo computer, con tutte le sue sottocartelle, e crea l'elenco
+completo di quello che contiene. Scegli tu quali informazioni esportare: data di creazione, data
+dell'ultima modifica, dimensioni ed estensione. L'elenco si salva in un file di testo, che si apre
+con qualsiasi programma, e in un file Excel pronto da filtrare, ordinare e sommare.
+È utile per fare l'inventario di un archivio, controllare cosa c'è in un disco prima di un backup,
+trovare i file più pesanti o mandare a qualcuno l'elenco dei documenti di una cartella.
+Non si installa: è un unico programma che si può tenere anche su una chiavetta USB. Lavora solo
+sul tuo computer e non manda niente su internet.
+
+COSA FA
+- Elenca cartelle e file di qualsiasi percorso, anche con tutte le sottocartelle
+- Esporta a scelta: data di creazione, ultima modifica, dimensioni, estensione
+- Per ogni cartella calcola la dimensione di tutto il contenuto
+- Salva in TXT, in Excel (.xlsx) o in tutti e due
+- Excel con filtri, date ordinabili, dimensione esatta in byte e foglio di riepilogo
+- Può includere o escludere i file nascosti e di sistema
+- Ricorda le scelte per la volta successiva
+- Portatile: nessuna installazione
+
+REQUISITI
+Windows 10 o 11 (64 bit)
+macOS 11 Big Sur o successivo (Mac Apple Silicon e Intel)
+Un browser qualsiasi (il programma si usa da una pagina che si apre da sola)
+
+DOWNLOAD
+Windows: ElencoFile-1.0-Windows.zip (4,6 MB)
+Mac:     ElencoFile-1.0-Mac.zip (8,8 MB)
+
+PRIMA APERTURA
+Windows: se compare «Windows ha protetto il PC», clicca «Ulteriori informazioni» e poi «Esegui comunque».
+Mac: clic destro sull'app, «Apri», e conferma «Apri».
+
+LICENZA
+Gratuito. © 2026 Xtreme Pc s.a.s. Uso libero anche in azienda; non è consentito modificare il
+programma né distribuirlo a pagamento. Condizioni complete nel file LICENZA.txt incluso nel download.
+
+IMMAGINI
+elenco-file-icona-512.png (512 x 512, sfondo trasparente)
+elenco-file-icona-256.png (256 x 256, sfondo trasparente)
